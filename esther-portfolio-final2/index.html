@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Esther Yohanna | Data Quality Annotator</title>
+    <!--
+      This page is a simple, single‑page portfolio for a data quality annotator.
+      It takes inspiration from the sample portfolio at https://emyrael.github.io
+      but adapts the layout and content to fit Esther Yohanna’s background in
+      data annotation and quality assurance.  All styling is contained within
+      this file so the page remains self‑contained.  External resources (e.g.
+      Bootstrap and Font Awesome) are loaded from CDNs to give the page a
+      modern look without complicating deployment.
+    -->
+    <!-- Bootstrap for responsive layout and basic styles -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-xMH31ZkKQHDHDTVv8jXUL2SmMhpmqre8CmFYeh9G1gOvP1BPGEuDLXnbBj+EwX1s"
+      crossorigin="anonymous"
+    />
+    <!-- Font Awesome for icons -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      /* Colour palette variables for a bold, professional look */
+      :root {
+        --primary: #162447;      /* deep navy blue */
+        --secondary: #1f4068;    /* slightly lighter blue */
+        --accent: #e43f5a;       /* vibrant crimson for calls to action */
+        --accent-dark: #c1324d;  /* darker variant for hover states */
+        --text-light: #ffffff;
+        --text-dark: #333333;
+        --bg-light: #f5f7fb;
+      }
+      /* Global styles */
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: var(--text-dark);
+        /* Updated background colour to a light neutral tone for a clean
+           canvas. */
+        background-color: var(--bg-light);
+        /* Ensure content isn't hidden behind the fixed navbar */
+        padding-top: 70px;
+      }
+      /* Navigation bar styling */
+      .navbar {
+        background: var(--primary);
+        color: var(--text-light);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      }
+      .navbar-brand {
+        font-weight: 700;
+        color: var(--accent) !important;
+      }
+      /* Navigation layout */
+      .nav-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .navbar-menu {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        align-items: center;
+      }
+      .navbar-menu li {
+        margin-left: 1rem;
+      }
+      .navbar-menu a {
+        color: var(--text-light);
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.2s ease;
+      }
+      .navbar-menu a:hover {
+        color: var(--accent);
+      }
+      /* Hero section */
+      .hero {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: var(--text-light);
+        padding: 4rem 0;
+      }
+      .hero .row {
+        align-items: center;
+      }
+      .hero-img {
+        /* Display profile image as a circular portrait */
+        width: 200px;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 50%;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+      }
+
+      /* Custom flex layout for hero section to ensure the
+         profile image and text sit side by side on larger screens and
+         stack on smaller devices, even if external CSS libraries fail
+         to load. */
+      .hero-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+      }
+      .hero-img-wrapper,
+      .hero-text {
+        width: 100%;
+      }
+      @media (min-width: 768px) {
+        .hero-content {
+          flex-direction: row;
+          align-items: center;
+        }
+        .hero-img-wrapper {
+          flex: 0 0 40%;
+          max-width: 40%;
+        }
+        .hero-text {
+          flex: 0 0 60%;
+          max-width: 60%;
+        }
+      }
+      .hero h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+      }
+      .hero p.lead {
+        font-size: 1.25rem;
+        margin-top: 1rem;
+      }
+      .hero .btn {
+        margin: 0.5rem;
+      }
+      /* Button styles override */
+      .hero .btn-outline-primary {
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+      .hero .btn-outline-primary:hover {
+        background-color: var(--accent);
+        color: var(--text-light);
+        border-color: var(--accent);
+      }
+      .hero .btn-primary {
+        background-color: var(--accent);
+        border-color: var(--accent);
+        color: var(--text-light);
+      }
+      .hero .btn-primary:hover {
+        background-color: var(--accent-dark);
+        border-color: var(--accent-dark);
+        color: var(--text-light);
+      }
+
+      /* Base button styling for cases where Bootstrap is unavailable */
+      .btn {
+        display: inline-block;
+        padding: 0.5rem 1rem;
+        font-size: 1rem;
+        line-height: 1.5;
+        border-radius: 0.25rem;
+        font-weight: 500;
+        text-decoration: none;
+        border: 2px solid transparent;
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+
+      /* Card background for hero text to improve contrast on dark gradient */
+      .hero-content-card {
+        background: rgba(22, 36, 71, 0.6);
+        padding: 1.5rem;
+        border-radius: 8px;
+      }
+      /* Section headings */
+      section {
+        padding: 4rem 0;
+      }
+      section h2 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        position: relative;
+      }
+      section h2::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -0.5rem;
+        width: 50px;
+        height: 3px;
+        background: var(--accent);
+      }
+      /* Skills cards */
+      .skill-card {
+        background: #fff;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+        transition: all 0.2s ease;
+        height: 100%;
+      }
+      .skill-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+      .skill-card i {
+        font-size: 1.5rem;
+        color: var(--accent);
+        margin-right: 0.5rem;
+      }
+      /* Experience */
+      .experience-item {
+        margin-bottom: 2rem;
+      }
+      .experience-item h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+      }
+      .experience-item h4 {
+        font-size: 1rem;
+        color: var(--accent);
+        font-weight: 500;
+      }
+      /* Footer */
+      footer {
+        background: var(--primary);
+        color: var(--text-light);
+        padding: 2rem 0;
+        text-align: center;
+      }
+      footer a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      /* Contact section icons */
+      #contact i {
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation bar -->
+    <nav class="navbar fixed-top">
+      <div class="container nav-container">
+        <a class="navbar-brand" href="#home">Esther Yohanna</a>
+        <ul class="navbar-menu">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-img-wrapper text-center">
+            <!-- Profile picture; update the src if you rename the image file. -->
+            <img src="profile.jpg" alt="Profile photo" class="hero-img" />
+          </div>
+          <div class="hero-text hero-content-card">
+            <h1>Data Quality Annotator</h1>
+            <p class="lead">
+              Passionate about labeling, validating and refining data to enable
+              high‑performing AI systems.
+            </p>
+            <div class="mt-3">
+              <!-- Update the href attribute with your real GitHub profile URL -->
+              <a
+                href="https://github.com/yourusername"
+                class="btn btn-outline-primary me-2"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i class="fab fa-github"></i> GitHub
+              </a>
+              <!-- Link to download resume PDF.  This file should reside alongside
+                   this HTML file when deployed. -->
+              <a
+                href="ESTHER_Data_Quality_Annotator.pdf"
+                class="btn btn-primary"
+                download
+              >
+                <i class="fas fa-file-download"></i> Download Resume
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+      <div class="container">
+        <h2>About Me</h2>
+        <p>
+          I am a detail‑oriented Data Quality Specialist and Annotation Analyst
+          with over six years of experience designing engaging learning
+          activities and producing high‑quality training data. My background in
+          early childhood education has fostered creativity, patience and
+          exceptional communication skills that translate seamlessly into the
+          world of data annotation. I excel at labeling images and text for
+          machine learning, crafting clear prompts to train AI models, and
+          ensuring data integrity through meticulous quality checks. By
+          maintaining comprehensive documentation and collaborating with
+          cross‑functional teams, I deliver annotated datasets that enhance AI
+          performance.
+        </p>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="bg-light">
+      <div class="container">
+        <h2>Skills &amp; Expertise</h2>
+        <div class="row">
+          <div class="col-md-6 col-lg-4">
+            <div class="skill-card">
+              <h5><i class="fas fa-tags"></i> Core Competencies</h5>
+              <ul class="mb-0">
+                <li>Data annotation &amp; labeling (images &amp; text)</li>
+                <li>Prompt engineering &amp; AI training</li>
+                <li>Data quality assurance &amp; validation</li>
+                <li>Attention to detail &amp; documentation</li>
+                <li>Multicultural communication &amp; team collaboration</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="skill-card">
+              <h5><i class="fas fa-toolbox"></i> Tools &amp; Technologies</h5>
+              <ul class="mb-0">
+                <li>Image annotation tools: Labelbox, CVAT, Tagtog</li>
+                <li>Productivity: MS Word, Excel, Google Docs</li>
+                <li>Programming: Python &amp; JavaScript for automation</li>
+                <li>Data entry &amp; management</li>
+                <li>Quality validation workflows</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="skill-card">
+              <h5><i class="fas fa-language"></i> Languages</h5>
+              <ul class="mb-3">
+                <li>English — native</li>
+                <li>Russian — intermediate (B1)</li>
+              </ul>
+              <h5><i class="fas fa-star"></i> Strengths</h5>
+              <ul class="mb-0">
+                <li>Analytical thinking &amp; problem solving</li>
+                <li>Strong communication &amp; interpersonal skills</li>
+                <li>Time management &amp; teamwork</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+      <div class="container">
+        <h2>Experience</h2>
+        <!-- Data Annotation Specialist -->
+        <div class="experience-item">
+          <h3>Data Annotation Specialist (Freelance, Remote)</h3>
+          <h4>Jan 2024 – Present</h4>
+          <ul>
+            <li>
+              Developed and refined prompts for large language models,
+              ensuring accurate AI outputs by providing high‑quality
+              training data.
+            </li>
+            <li>
+              Labeled images and text using annotation tools, applying
+              bounding boxes, segmentation masks and classification labels
+              to create datasets for computer vision and NLP models.
+            </li>
+            <li>
+              Conducted quality assurance reviews of annotated data and
+              maintained annotation guidelines to uphold data consistency.
+            </li>
+            <li>
+              Collaborated with cross‑functional teams to define project
+              requirements and deliver annotated datasets on schedule.
+            </li>
+            <li>
+              Utilised Python, JavaScript and productivity tools to automate
+              repetitive tasks and streamline annotation workflows.
+            </li>
+          </ul>
+        </div>
+        <!-- English Teacher & Caregiver -->
+        <div class="experience-item">
+          <h3>English Teacher &amp; Caregiver — Piccolo School/Skaskadarium, Moscow</h3>
+          <h4>Sep 2020 – Aug 2025</h4>
+          <ul>
+            <li>
+              Provided English language education and caregiving for children
+              aged 2–7, designing interactive activities and lesson plans.
+            </li>
+            <li>
+              Developed engaging prompts, games and stories to teach language
+              and literacy skills, demonstrating creativity in content
+              creation similar to AI prompt engineering.
+            </li>
+            <li>
+              Maintained accurate records of children’s progress and
+              behaviour, showcasing meticulous attention to detail and
+              data management.
+            </li>
+            <li>
+              Collaborated with parents and colleagues to ensure a safe,
+              nurturing and inclusive environment.
+            </li>
+          </ul>
+        </div>
+        <!-- Early Childhood English Teacher — Sun‑School -->
+        <div class="experience-item">
+          <h3>Early Childhood English Teacher — Sun‑School, Moscow</h3>
+          <h4>Sep 2021 – Jun 2024</h4>
+          <ul>
+            <li>
+              Supported children’s learning through play‑based and structured
+              activities, introducing early reading and writing using phonics
+              and interactive stories.
+            </li>
+            <li>
+              Designed, labeled and organised educational materials such as
+              images, flashcards and prompts, ensuring consistent quality
+              across resources.
+            </li>
+            <li>
+              Fostered collaboration with parents on child development and
+              progress, improving communication skills.
+            </li>
+          </ul>
+        </div>
+        <!-- Early Childhood English Teacher — Playlandia -->
+        <div class="experience-item">
+          <h3>Early Childhood English Teacher — Playlandia, Moscow</h3>
+          <h4>Feb 2020 – Aug 2021</h4>
+          <ul>
+            <li>
+              Planned and led creative activities including role play, music
+              and storytelling to encourage group participation and social
+              skills.
+            </li>
+            <li>
+              Developed and maintained lesson data and documentation,
+              demonstrating organisation and data management capabilities.
+            </li>
+          </ul>
+        </div>
+        <!-- English Teacher — ESL Language School -->
+        <div class="experience-item">
+          <h3>English Teacher — ESL Language School, Moscow</h3>
+          <h4>Dec 2018 – Jan 2020</h4>
+          <ul>
+            <li>
+              Taught English to young learners in small groups and one‑on‑one
+              sessions, adapting teaching methods to suit children’s needs and
+              learning styles.
+            </li>
+            <li>
+              Created lesson plans and prompts tailored to individual
+              learning goals, demonstrating experience in content creation
+              and quality control.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Certifications Section -->
+    <section id="education" class="bg-light">
+      <div class="container">
+        <h2>Education &amp; Certifications</h2>
+        <div class="row">
+          <div class="col-md-6">
+            <h3>Master’s in International Relations (In Progress)</h3>
+            <p class="mb-1">Higher School of Economics, Moscow</p>
+            <small>Sep 2024 – Jun 2026</small>
+          </div>
+          <div class="col-md-6">
+            <h3>Bachelor’s in Political Science</h3>
+            <p class="mb-1">Tula State University, Tula</p>
+            <small>Sep 2014 – Jul 2018</small>
+          </div>
+        </div>
+        <hr class="my-4" />
+        <div class="row">
+          <div class="col-md-6">
+            <h4>Certifications</h4>
+            <ul>
+              <li>TEFL Certified Training</li>
+              <li>Data Annotation &amp; Quality Assurance Bootcamp (2024)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="container">
+        <h2>Get in Touch</h2>
+        <p>
+          Ready to discuss data annotation projects or collaborate on AI
+          initiatives? Feel free to reach out via email or connect with me on
+          GitHub. I’m always excited to explore new opportunities.
+        </p>
+        <div class="row">
+          <div class="col-md-4 text-center mb-3">
+            <i class="fas fa-envelope fa-2x mb-2" aria-hidden="true"></i>
+            <p class="fw-bold">Email</p>
+            <p><a href="mailto:yohannaesther71@yahoo.com">yohannaesther71@yahoo.com</a></p>
+          </div>
+          <div class="col-md-4 text-center mb-3">
+            <i class="fas fa-map-marker-alt fa-2x mb-2" aria-hidden="true"></i>
+            <p class="fw-bold">Location</p>
+            <p>Moscow, Russia</p>
+          </div>
+          <div class="col-md-4 text-center mb-3">
+            <i class="fab fa-github fa-2x mb-2" aria-hidden="true"></i>
+            <p class="fw-bold">GitHub</p>
+            <!-- Replace with your actual GitHub profile URL -->
+            <p><a href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer">github.com/yourusername</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <p class="mb-0">&copy; 2025 Esther Yohanna. All rights reserved.</p>
+        <!-- Removed attribution per user request -->
+      </div>
+    </footer>
+
+
+    <!-- Bootstrap JavaScript (for the navbar toggler) -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-2jKjBqDSdqOL+V3dPlE2dbCVpbQXzHhjl31ThsOcZzQjTdC1JTnI2UK5FvC6Z6fv"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>
